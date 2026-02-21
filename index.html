@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enter the next level of gaming. Premium esports, live tournaments, and news.">
+    <title>NEXUS | Professional Gaming Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <header id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">NEXUS</a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#games">Games</a>
+                <a href="#tournaments">Tournaments</a>
+                <a href="#stream">Stream</a>
+                <a href="#news">News</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="Gameplay.html">Game PLay</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-outline">Login</button>
+                <button class="btn btn-glow">Sign Up</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <nav>
+            <a href="#home" class="mobile-link">Home</a>
+            <a href="#games" class="mobile-link">Games</a>
+            <a href="#tournaments" class="mobile-link">Tournaments</a>
+            <a href="#stream" class="mobile-link">Stream</a>
+            <a href="#news" class="mobile-link">News</a>
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+        </nav>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content fade-in-section">
+            <h1 class="hero-title">ENTER THE NEXT LEVEL OF <span class="text-neon">GAMING</span></h1>
+            <p class="hero-subtitle">Play. Compete. Dominate.</p>
+            <div class="hero-buttons">
+                <a href="#games" class="btn btn-glow btn-large">Explore Games</a>
+                <a href="#tournaments" class="btn btn-outline btn-large">Join Tournament</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="games" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in-section">Featured Games</h2>
+            <div class="grid-games">
+                <div class="game-card glass-panel fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" alt="Cyber Strike" loading="lazy">
+                    <div class="game-info">
+                        <h3>Cyber Strike</h3>
+                        <p>Tactical 5v5 FPS with cybernetic enhancements.</p>
+                        <div class="rating">★★★★★</div>
+                        <button class="btn btn-glow btn-full">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-card glass-panel fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80" alt="Neon Drift" loading="lazy">
+                    <div class="game-info">
+                        <h3>Neon Drift</h3>
+                        <p>High-speed street racing in a neon metropolis.</p>
+                        <div class="rating">★★★★☆</div>
+                        <button class="btn btn-glow btn-full">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-card glass-panel fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80" alt="Realm Walkers" loading="lazy">
+                    <div class="game-info">
+                        <h3>Realm Walkers</h3>
+                        <p>Massive multiplayer fantasy RPG.</p>
+                        <div class="rating">★★★★★</div>
+                        <button class="btn btn-glow btn-full">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tournaments" class="section alt-bg">
+        <div class="container">
+            <h2 class="section-title fade-in-section">Live Tournaments</h2>
+            <div class="grid-tournaments fade-in-section">
+                <div class="tournament-card glass-panel highlight">
+                    <div class="t-header">
+                        <h3>Global Championship 2026</h3>
+                        <span class="prize">$500,000</span>
+                    </div>
+                    <div class="t-body">
+                        <p>Starts In: <span id="countdown" class="text-neon">00:00:00:00</span></p>
+                        <button class="btn btn-glow">Register Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stream" class="section">
+        <div class="container fade-in-section">
+            <h2 class="section-title">Live Stream</h2>
+            <div class="stream-layout">
+                <div class="video-container glass-panel">
+                    <div class="video-placeholder">
+                        <div class="live-indicator"><span class="dot"></span> LIVE</div>
+                        <span class="viewer-count">👁 24.5K Viewers</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                </div>
+                <div class="chat-ui glass-panel">
+                    <div class="chat-header">Live Chat</div>
+                    <div class="chat-messages">
+                        <p><strong>GamerX:</strong> Let's go!!!</p>
+                        <p><strong>Sniper99:</strong> That play was insane.</p>
+                        <p><strong>NoobMaster:</strong> hype hype hype</p>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Send a message...">
+                        <button class="btn btn-outline">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section alt-bg">
+        <div class="container text-center fade-in-section">
+            <h2 class="section-title">NEXUS Platform</h2>
+            <p class="about-desc">The ultimate ecosystem for competitive gamers. We bring the community together through high-stakes tournaments and seamless matchmaking.</p>
+            <div class="stats-grid">
+                <div class="stat-item glass-panel">
+                    <h3 class="counter" data-target="10000">0</h3><span>+</span>
+                    <p>Active Players</p>
+                </div>
+                <div class="stat-item glass-panel">
+                    <h3 class="counter" data-target="500">0</h3><span>+</span>
+                    <p>Tournaments</p>
+                </div>
+                <div class="stat-item glass-panel">
+                    <h3 class="counter" data-target="1000000">0</h3><span>+</span>
+                    <p>Downloads</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container fade-in-section">
+            <h2 class="section-title">Contact Command</h2>
+            <form id="contact-form" class="contact-form glass-panel">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" rows="5" placeholder="Transmission Message..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-glow btn-full">Send Message</button>
+                <div id="form-message" class="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2 class="logo">NEXUS</h2>
+                <p>The next generation of competitive gaming.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#games">Games</a>
+                <a href="#tournaments">Tournaments</a>
+                <a href="#news">News</a>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Stay Updated</h3>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter email">
+                    <button class="btn btn-glow">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 NEXUS Gaming. All rights reserved.</p>
+            <div class="legal-links">
+                <a href="#">Privacy</a> | <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

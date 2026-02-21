@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Responsive 2D Car Racing Game</title>
+    <style>
+        /* ========================
+           CSS VARIABLES & RESET
+           ======================== */
+        :root {
+            --road-color: #2c3e50;
+            --line-color: #ecf0f1;
+            --text-color: #ffffff;
+            --overlay-bg: rgba(0, 0, 0, 0.85);
+            --primary-btn: #3498db;
+            --primary-btn-hover: #2980b9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none; /* Prevent text selection during gameplay */
+        }
+
+        body {
+            background-color: #1a1a1a;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ========================
+           LAYOUT & CONTAINERS
+           ======================== */
+        .app-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: #111;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 20;
+        }
+
+        .score-box span {
+            color: #f1c40f;
+        }
+
+        /* ========================
+           GAME AREA
+           ======================== */
+        .game-container {
+            flex-grow: 1;
+            position: relative;
+            background-color: var(--road-color);
+            overflow: hidden;
+            border-left: 5px solid #7f8c8d;
+            border-right: 5px solid #7f8c8d;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* Road Lines */
+        .line {
+            position: absolute;
+            width: 10px;
+            height: 100px;
+            background-color: var(--line-color);
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        /* Player Car */
+        .car {
+            position: absolute;
+            width: 50px;
+            height: 90px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 8px;
+            bottom: 20px;
+            box-shadow: 0 15px 20px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        /* Car Wheels & Details */
+        .car::before, .car::after, .enemy::before, .enemy::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 25px;
+            background: #111;
+            border-radius: 4px;
+        }
+        .car::before, .enemy::before { left: -6px; top: 10px; box-shadow: 0 45px 0 #111; }
+        .car::after, .enemy::after { right: -6px; top: 10px; box-shadow: 0 45px 0 #111; }
+        
+        .car-window {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            width: 80%;
+            height: 25px;
+            background: #2c3e50;
+            border-radius: 5px;
+        }
+
+        /* Enemy Cars */
+        .enemy {
+            position: absolute;
+            width: 50px;
+            height: 90px;
+            border-radius: 8px;
+            box-shadow: 0 15px 20px rgba(0,0,0,0.4);
+            z-index: 9;
+        }
+
+        /* ========================
+           SCREENS & UI OVERLAYS
+           ======================== */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            backdrop-filter: blur(3px);
+            transition: opacity 0.3s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .screen h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #e74c3c;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        .screen p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #bdc3c7;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            background-color: var(--primary-btn);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            transition: transform 0.1s, background-color 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-btn-hover);
+        }
+
+        .final-score {
+            font-size: 1.8rem;
+            color: #f1c40f;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* ========================
+           MOBILE CONTROLS
+           ======================== */
+        .mobile-controls {
+            display: none;
+            padding: 15px;
+            background: #111;
+            gap: 15px;
+            z-index: 20;
+        }
+
+        .control-btn {
+            flex: 1;
+            padding: 20px;
+            background: #333;
+            border: 2px solid #444;
+            border-radius: 15px;
+            color: white;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #222;
+        }
+
+        .control-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #222;
+            background: #444;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 768px) {
+            .mobile-controls {
+                display: flex;
+            }
+            .app-wrapper {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <div class="header">
+            <div class="score-box">Score: <span id="scoreVal">0</span></div>
+            <div class="score-box">High Score: <span id="highScoreVal">0</span></div>
+        </div>
+
+        <div class="game-container" id="gameContainer">
+            <div class="screen" id="startScreen">
+                <h1 style="color: #3498db;">Neon Racer</h1>
+                <p>Avoid enemy cars.<br>Desktop: Arrow Keys or A/D<br>Mobile: Touch Buttons</p>
+                <button class="btn" id="startBtn">Start Game</button>
+            </div>
+
+            <div class="screen hidden" id="gameOverScreen">
+                <h1>Game Over</h1>
+                <div class="final-score">Score: <span id="finalScoreVal">0</span></div>
+                <button class="btn" id="restartBtn">Play Again</button>
+            </div>
+        </div>
+
+        <div class="mobile-controls">
+            <div class="control-btn" id="btnLeft">←</div>
+            <div class="control-btn" id="btnRight">→</div>
+        </div>
+    </div>
+
+    <script>
+        /* ========================
+           VARIABLES & STATE
+           ======================== */
+        const scoreDisplay = document.getElementById('scoreVal');
+        const highScoreDisplay = document.getElementById('highScoreVal');
+        const finalScoreDisplay = document.getElementById('finalScoreVal');
+        const startScreen = document.getElementById('startScreen');
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const gameContainer = document.getElementById('gameContainer');
+        const btnLeft = document.getElementById('btnLeft');
+        const btnRight = document.getElementById('btnRight');
+
+        let animationId;
+        let player = {
+            speed: 5,
+            score: 0,
+            x: 0,
+            y: 0,
+            inPlay: false,
+            speedMultiplier: 1
+        };
+
+        // Track key presses
+        let keys = { ArrowLeft: false, ArrowRight: false, a: false, d: false };
+
+        // Enemy car color palette
+        const enemyColors = [
+            'linear-gradient(135deg, #e74c3c, #c0392b)', // Red
+            'linear-gradient(135deg, #2ecc71, #27ae60)', // Green
+            'linear-gradient(135deg, #9b59b6, #8e44ad)', // Purple
+            'linear-gradient(135deg, #f1c40f, #f39c12)', // Yellow
+            'linear-gradient(135deg, #e67e22, #d35400)'  // Orange
+        ];
+
+        /* ========================
+           INITIALIZATION & SETUP
+           ======================== */
+        
+        // Load High Score
+        let highScore = localStorage.getItem('carGameHighScore') || 0;
+        highScoreDisplay.innerText = highScore;
+
+        // Event Listeners for Desktop Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (keys.hasOwnProperty(e.key)) {
+                keys[e.key] = true;
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            if (keys.hasOwnProperty(e.key)) {
+                keys[e.key] = false;
+            }
+        });
+
+        // Event Listeners for Mobile Touch Controls
+        const handleTouchStart = (dir) => (e) => {
+            e.preventDefault(); 
+            if (dir === 'left') keys.ArrowLeft = true;
+            if (dir === 'right') keys.ArrowRight = true;
+        };
+        const handleTouchEnd = (dir) => (e) => {
+            e.preventDefault();
+            if (dir === 'left') keys.ArrowLeft = false;
+            if (dir === 'right') keys.ArrowRight = false;
+        };
+
+        btnLeft.addEventListener('touchstart', handleTouchStart('left'));
+        btnLeft.addEventListener('touchend', handleTouchEnd('left'));
+        btnRight.addEventListener('touchstart', handleTouchStart('right'));
+        btnRight.addEventListener('touchend', handleTouchEnd('right'));
+
+        // Start/Restart buttons
+        startBtn.addEventListener('click', initGame);
+        restartBtn.addEventListener('click', initGame);
+
+        /* ========================
+           GAME ENGINE & LOGIC
+           ======================== */
+
+        function initGame() {
+            startScreen.classList.add('hidden');
+            gameOverScreen.classList.add('hidden');
+            gameContainer.innerHTML = ''; // Clear previous elements
+            
+            // Append overlays back to container
+            gameContainer.appendChild(startScreen);
+            gameContainer.appendChild(gameOverScreen);
+
+            player.inPlay = true;
+            player.score = 0;
+            player.speed = 5;
+            player.speedMultiplier = 1;
+            keys = { ArrowLeft: false, ArrowRight: false, a: false, d: false }; // Reset keys
+
+            // Create Road Lines
+            for (let i = 0; i < 5; i++) {
+                let line = document.createElement('div');
+                line.setAttribute('class', 'line');
+                line.y = (i * 150);
+                line.style.top = line.y + 'px';
+                gameContainer.appendChild(line);
+            }
+
+            // Create Player Car
+            let car = document.createElement('div');
+            car.setAttribute('class', 'car');
+            car.id = 'playerCar';
+            // Add windshield
+            let windshield = document.createElement('div');
+            windshield.setAttribute('class', 'car-window');
+            car.appendChild(windshield);
+            gameContainer.appendChild(car);
+
+            // Initialize Player Position
+            player.x = car.offsetLeft;
+            player.y = car.offsetTop;
+
+            // Create Enemy Cars
+            for (let i = 0; i < 3; i++) {
+                createEnemy(i * 350);
+            }
+
+            // Start Game Loop
+            animationId = window.requestAnimationFrame(gameLoop);
+        }
+
+        function createEnemy(yPos) {
+            let enemy = document.createElement('div');
+            enemy.setAttribute('class', 'enemy');
+            enemy.y = ((yPos + 100) * -1); // Start off screen
+            
+            // Random Enemy X Position
+            let roadWidth = gameContainer.offsetWidth - 50; // Road width minus car width
+            enemy.style.left = Math.floor(Math.random() * roadWidth) + 'px';
+            
+            // Random Enemy Color
+            let randomColor = enemyColors[Math.floor(Math.random() * enemyColors.length)];
+            enemy.style.background = randomColor;
+            
+            // Enemy Windshield
+            let windshield = document.createElement('div');
+            windshield.setAttribute('class', 'car-window');
+            windshield.style.top = 'auto'; // Rear windshield effect
+            windshield.style.bottom = '20px';
+            enemy.appendChild(windshield);
+
+            gameContainer.appendChild(enemy);
+        }
+
+        /* ========================
+           UPDATE & RENDER LOOP
+           ======================== */
+
+        function gameLoop(timestamp) {
+            if (!player.inPlay) return; // Stop if not playing
+
+            let car = document.getElementById('playerCar');
+            let roadRect = gameContainer.getBoundingClientRect();
+
+            // Increase difficulty (speed)
+            player.score++;
+            scoreDisplay.innerText = Math.floor(player.score / 10);
+            
+            // Increment speed multiplier gradually
+            if (player.score % 500 === 0 && player.speedMultiplier < 2) {
+                player.speedMultiplier += 0.2;
+            }
+
+            // Move Road Lines
+            moveLines(roadRect.height);
+
+            // Move Enemies and Check Collisions
+            moveEnemies(car, roadRect.height);
+
+            // Move Player Car
+            let movementSpeed = player.speed + 2; // Make lateral movement slightly faster
+            
+            // Move Left
+            if ((keys.ArrowLeft || keys.a) && player.x > 0) {
+                player.x -= movementSpeed;
+            }
+            // Move Right
+            if ((keys.ArrowRight || keys.d) && player.x < (roadRect.width - 50)) {
+                player.x += movementSpeed;
+            }
+
+            // Apply new position
+            car.style.left = player.x + 'px';
+            car.style.top = player.y + 'px';
+
+            animationId = window.requestAnimationFrame(gameLoop);
+        }
+
+        function moveLines(roadHeight) {
+            let lines = document.querySelectorAll('.line');
+            lines.forEach(function(item) {
+                if (item.y >= roadHeight) {
+                    item.y -= 750; // Reset above screen
+                }
+                item.y += player.speed * player.speedMultiplier;
+                item.style.top = item.y + 'px';
+            });
+        }
+
+        function moveEnemies(car, roadHeight) {
+            let enemies = document.querySelectorAll('.enemy');
+            enemies.forEach(function(item) {
+                // Check Collision
+                if (isCollide(car, item)) {
+                    endGame();
+                }
+
+                // Move Enemy
+                if (item.y >= roadHeight) {
+                    item.y = -300; // Reset above screen
+                    let roadWidth = gameContainer.offsetWidth - 50;
+                    item.style.left = Math.floor(Math.random() * roadWidth) + 'px';
+                    
+                    // Assign new random color on respawn
+                    item.style.background = enemyColors[Math.floor(Math.random() * enemyColors.length)];
+                }
+                item.y += (player.speed - 1) * player.speedMultiplier; // Slightly slower than lines
+                item.style.top = item.y + 'px';
+            });
+        }
+
+        /* ========================
+           COLLISION & GAME OVER
+           ======================== */
+
+        function isCollide(a, b) {
+            aRect = a.getBoundingClientRect();
+            bRect = b.getBoundingClientRect();
+
+            // Simple rectangle overlap detection
+            return !(
+                (aRect.top > bRect.bottom - 10) || // 10px tolerance for better gameplay
+                (aRect.bottom < bRect.top + 10) ||
+                (aRect.right < bRect.left + 5) ||
+                (aRect.left > bRect.right - 5)
+            );
+        }
+
+        function endGame() {
+            player.inPlay = false;
+            window.cancelAnimationFrame(animationId);
+
+            // Update Score & Highscore
+            let finalScore = Math.floor(player.score / 10);
+            finalScoreDisplay.innerText = finalScore;
+
+            if (finalScore > highScore) {
+                highScore = finalScore;
+                localStorage.setItem('carGameHighScore', highScore);
+                highScoreDisplay.innerText = highScore;
+            }
+
+            // Show Game Over Overlay
+            gameOverScreen.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
